@@ -21,4 +21,6 @@ flutter build web --release     # build/web (serve with any static server)
 flutter build apk --release     # build/app/outputs/flutter-apk/app-release.apk
 flutter test
 ```
-On Linux, the import/export file dialogs need `zenity` or `kdialog` installed.
+Install on Linux (app-menu entry + `inpenso` command, under `~/.local`): `linux/install.sh`
+
+On Linux, the import/export file dialogs use the XDG desktop portal (standard on GNOME/KDE).

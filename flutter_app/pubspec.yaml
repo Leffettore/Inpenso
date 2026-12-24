@@ -62,6 +62,16 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Android falls back to Roboto for the Cupertino font names; bundle it so Linux/web render the same
+  # instead of the desktop's default font (e.g. Ubuntu).
+  fonts:
+    - family: Roboto
+      fonts: [{asset: fonts/Roboto.ttf}]
+    - family: CupertinoSystemText
+      fonts: [{asset: fonts/Roboto.ttf}]
+    - family: CupertinoSystemDisplay
+      fonts: [{asset: fonts/Roboto.ttf}]
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
