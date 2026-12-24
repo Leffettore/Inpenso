@@ -1,5 +1,6 @@
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -29,6 +30,12 @@ class InpensoApp extends StatelessWidget {
           theme: buildTheme(Brightness.light),
           darkTheme: buildTheme(Brightness.dark),
           themeMode: settings.theme.mode,
+          // Desktop has no status bar, so nav bar buttons would sit flush against the window edge.
+          builder: (context, child) => defaultTargetPlatform == TargetPlatform.linux
+              ? MediaQuery(
+                  data: MediaQuery.of(context).copyWith(padding: const EdgeInsets.only(top: 16)),
+                  child: child!)
+              : child!,
           home: const MainTabView(),
         ),
       );
